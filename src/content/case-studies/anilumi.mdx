@@ -11,15 +11,15 @@ accent: "#db2777"
 cover: "/products/anilumi.webp"
 status: "published"
 metrics:
-  - { value: "~4.3K", label: "real users in 28 days (GA4, bots removed, to 17 Nov 2026)" }
-  - { value: "93", label: "real email sign-ups, 55 of them in 14–17 Nov" }
+  - { value: "11.8K", label: "sessions in November (GA4, 1–29 Nov 2026)" }
+  - { value: "66%", label: "of November visits came from ChatGPT citations" }
   - { value: "908", label: "search clicks: 381 Google (28 days) + 527 Bing (3 months)" }
   - { value: "~80%", label: "of visitors from India, Pakistan and Bangladesh (10 Nov)" }
 ---
 
 ## Summary
 
-[AniLumi](https://anilumi.in/) is an anime discovery site. It shows what's airing this week in your own time zone, builds watch-order guides for long franchises, and tells you where to watch each show. I built it solo in October 2026 and launched it on my own domain.
+[AniLumi](https://anilumi.in/) is an anime discovery site. It shows what's airing this week in your own time zone, builds watch-order guides for long franchises, and tells you where to watch each show. Its most used pages are a source-checked [list of official Hindi dubbed anime](https://anilumi.in/hindi-dub) and a ["What anime is this?" screenshot search](https://anilumi.in/what-anime-is-this). I built it solo in October 2026 and launched it on my own domain.
 
 The most useful thing I learned came after launch. When I switched on proper analytics, about 80% of visitors were from South Asia and two-thirds were on phones. The most visited page was the Hindi dub list. I had built for a global fan, and the audience told me who it actually was.
 
@@ -53,6 +53,10 @@ I did everything: research, product decisions, design, build, SEO and launch. I 
 | 31 Oct | Peak on Google: ~90 clicks and 17.9K impressions in a day |
 | 1–2 Nov | Moved to Render, then Cloudflare Workers; Google traffic drops |
 | 10 Nov | Bot-free analytics show the real audience: South Asian, mobile, Hindi dubs |
+| 17 Nov | ChatGPT becomes the biggest source of visitors |
+| 26 Nov | Bing impressions fall from ~2,500 to ~100 a day, the same pattern Google showed on 1 Nov |
+| 30 Nov | A $145.82 Cloudflare bill, almost 30 times the usual $5 |
+| 1–2 Dec | Indexed pages moved to static files; 396 pages with no search or visitor signal set to noindex |
 
 ## Market and competitors
 
@@ -89,7 +93,7 @@ None of them focus on the Hindi-dub viewer, which is the audience that found Ani
 | Styling and motion | Tailwind CSS 4, Motion | Fast to build; animations kept transform-only so they don't hurt load speed |
 | Data | Kitsu API, AniList GraphQL (Jikan as optional fallback) | Free, no-key catalogue; AniList fills in air times Kitsu lacks |
 | Database | MongoDB Atlas | Ratings and community data, switched off cleanly when not configured |
-| Hosting | Cloudflare Workers via OpenNext, R2 cache, Durable Object queue | Edge pages close to users in India; ~90 ms of server time per page needed the paid plan |
+| Hosting | Cloudflare Workers via OpenNext; since December, indexed pages served as static files | Edge pages close to users in India; static files cost nothing per visit (see "A $145 lesson" below) |
 | Automation | GitHub Actions | CI tests, a monthly data refresh and cache warm-up after each deploy |
 | Measurement | Google Search Console, Bing Webmaster Tools, Cloudflare Web Analytics | Search demand plus bot-free visitor numbers |
 | Extras | Generated OG images, RSS and iCal feeds, embed widget | Every page shares well and can be followed |
@@ -243,6 +247,42 @@ What the sign-ups say:
 **The leak I found:** on 14 November only about 5% of sign-ups had confirmed their email. Confirmation emails were switched on after most early sign-ups, so dozens of people were waiting for an email that never came. With confirmation now sent straight away, the confirmed share has risen to **18% (17 of 95)**, and the rest are next. The lesson: measure the whole funnel, not just the form.
 </Callout>
 
+## Late November: AI search, a Bing drop and a $145 lesson
+
+### ChatGPT became the main channel
+
+By the end of November, AI assistants sent about **90% of all sessions**: 413–514 a day between 24 and 28 November in GA4. Across November, ChatGPT referred **66% of visits**, and Bing Copilot cited AniLumi about 6,700 times in 30 days (Bing Webmaster's AI performance report). The pages they cite are the ones that answer a question directly: the [Hindi dub list](https://anilumi.in/hindi-dub), "What anime is this?", where-to-watch and season guides.
+
+GA4 for 1–29 November shows **11,754 sessions**, with `/hindi-dub` (2,090), `/what-anime-is-this` (850) and the Hindi-language dub list (590) on top.
+
+<Callout type="insight">
+Search engines rank pages; AI assistants quote answers. A page that states the answer in its first sentence, with a dated source, gets cited even when it ranks on page 2. That's now how I write every new page.
+</Callout>
+
+### Bing pulled back, the way Google had
+
+On 26 November, Bing impressions fell from about **2,500 a day to about 100**, across every page at once. The pages stayed indexed, and Bing's own live test fetched them normally. It looked exactly like Google's drop on 1 November: a new site gets extra visibility for a few weeks, then the engine judges the whole site. Both drops came right after bursts of hundreds of templated pages.
+
+So I cut instead of adding. I combined Bing's page data (3 months), the pages Google still showed, and GA4 visits (including ChatGPT), and set **396 indexed pages with no signal at all** to noindex. Pages people search for by name, hubs and anything hand-researched stayed in. The sitemap went from 2,162 to **1,766** pages, and the page tag and the sitemap now come from the same rule, so they can't disagree again.
+
+### A $145 lesson
+
+The November Cloudflare invoice was **$145.82**, almost 30 times the usual $5 plan. Most of it was my own caching design:
+
+| Line | Cost | Cause |
+|---|---|---|
+| R2 writes (11.3M) | $54.00 | Every rendered page saved to storage, including for bots |
+| Workers CPU (1.4B ms) | $28.14 | Rendering pages, mostly for scrapers and crawlers |
+| R2 reads (51.4M) | $18.72 | Reading those saved pages back |
+| Durable Objects | $12.65 | A revalidation queue that spiked one day |
+| R2 storage (337 GB) | $5.06 | Old copies piling up |
+
+Cloudflare's support confirmed the charges stand: usage is billed as consumed. The fix took two days. I removed the R2 page cache entirely and now save every indexed page as a static file once a day. Cloudflare serves static files without running any code, so a visit to those pages costs nothing, and scrapers can't run up a bill. I applied the same setup to my other two sites, [Kundli Jyoti](/work/kundlijyoti) and [HarshOnRoads](/work/harshonroads).
+
+<Callout type="tradeoff">
+**What it costs:** indexed pages refresh once a day (twice for the astrology site's daily pages) instead of every few hours, and clicking between static pages is a full page load. For a reference site, that's an easy trade for a predictable bill.
+</Callout>
+
 ## Mistakes and what I learned
 
 <Callout type="tradeoff">
@@ -254,6 +294,7 @@ What the sign-ups say:
 - **Lesson: pick the host before launch, and migrate behind a stable URL.** Test the new host fully, then switch DNS in one step. Never let crawlers see a half-moved site. A re-check of the failing pages is now running in Search Console.
 - **Lesson: one search engine is not a strategy.** Bing kept sending visitors while Google traffic was down. I now submit every site to both on day one.
 - **Lesson: don't trust the first dashboard you open.** My hosting dashboard showed 1.6 million requests; real visitors were a few hundred a day. I only plan from analytics that exclude bots.
+- **Lesson: read the billing model before choosing the architecture.** Usage-based storage plus bot traffic multiplies fast. Set alerts per line item, and prefer designs where a visit costs nothing.
 - **Lesson: let users tell you who they are.** I built for a global anime fan. Bing queries and analytics both said "Indian viewer looking for Hindi dubs", so the roadmap now starts there.
 
 ## What's next
