@@ -47,6 +47,25 @@ const interests = [
   },
 ] as const
 
+const availability = [
+  {
+    label: "Time zone",
+    text: "India (IST, UTC+5:30). Used to distributed teams; 2–4 hours of overlap with European or US working hours when needed.",
+  },
+  {
+    label: "Roles",
+    text: "Product Manager, Senior Product Manager, Product Lead or AI Product Manager. Remote, India-based or relocation.",
+  },
+  {
+    label: "Relocation",
+    text: "Open to relocating. Preferred: UAE (Dubai, Abu Dhabi), Singapore, Ireland, the Netherlands, Germany and Australia; open to others with strong careers and a welcoming international community.",
+  },
+  {
+    label: "Work authorization",
+    text: "Indian citizen, based in India. Relocation would need employer-sponsored work authorization; I don't hold an international work permit today.",
+  },
+] as const
+
 const contacts = [
   { label: "Email", href: `mailto:${site.email}` },
   { label: "WhatsApp", href: site.whatsapp, external: true },
@@ -183,6 +202,20 @@ export default async function AboutPage() {
               )
             })}
           </ul>
+        </Container>
+      </section>
+
+      <section id="availability" className="scroll-mt-28 pt-16 md:pt-24">
+        <Container>
+          <h2 className="text-2xl text-fg">Location and availability</h2>
+          <dl className="mt-6 grid max-w-3xl gap-6 sm:grid-cols-2">
+            {availability.map((item) => (
+              <div key={item.label} className="rounded-2xl border border-border bg-bg-elevated p-5">
+                <dt className="font-mono text-xs tracking-[0.14em] text-muted uppercase">{item.label}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-fg">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
