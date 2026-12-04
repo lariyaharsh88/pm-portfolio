@@ -16,14 +16,52 @@ export function WorkGrid({ studies }: { studies: CaseStudyMeta[] }) {
         {studies.length === 0 ? (
           <p className="mt-16 text-muted">Published case studies will land here.</p>
         ) : (
-          <div className={cn("mt-12 grid gap-6", studies.length > 1 && "md:grid-cols-2")}>
-            {studies.map((study, index) => (
-              <WorkCard key={study.slug} study={study} priority={index === 0} />
-            ))}
-          </div>
+          <>
+            <WorkSection
+              label="Professional work"
+              title="Products I lead at work"
+              note="Shipped with engineering, operations and sales teams at KollegeApply."
+              studies={studies.filter((study) => !study.company.startsWith("Independent"))}
+              priorityFirst
+            />
+            <WorkSection
+              label="Founder-led"
+              title="Products I built and run myself"
+              note="Independent products outside my full-time role, where I own every decision from idea to revenue."
+              studies={studies.filter((study) => study.company.startsWith("Independent"))}
+            />
+          </>
         )}
       </Container>
     </main>
+  )
+}
+
+function WorkSection({
+  label,
+  title,
+  note,
+  studies,
+  priorityFirst = false,
+}: {
+  label: string
+  title: string
+  note: string
+  studies: CaseStudyMeta[]
+  priorityFirst?: boolean
+}) {
+  if (studies.length === 0) return null
+  return (
+    <section className="mt-16">
+      <p className="font-mono text-xs tracking-[0.16em] text-accent-ink uppercase">{label}</p>
+      <h2 className="mt-2 text-2xl text-fg md:text-3xl">{title}</h2>
+      <p className="mt-2 max-w-2xl text-sm text-muted">{note}</p>
+      <div className={cn("mt-8 grid gap-6", studies.length > 1 && "md:grid-cols-2")}>
+        {studies.map((study, index) => (
+          <WorkCard key={study.slug} study={study} priority={priorityFirst && index === 0} />
+        ))}
+      </div>
+    </section>
   )
 }
 
