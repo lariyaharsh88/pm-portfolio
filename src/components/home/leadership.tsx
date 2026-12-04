@@ -4,15 +4,16 @@ import { Container } from "@/components/ui/Container"
 // Only facts already stated in the experience section and the KollegeApply case studies.
 const scope = [
   { value: "6", label: "product lines owned: SEO platform, lead management, B2B integrations, news portal, CMS" },
-  { value: "12+", label: "member tech team led, plus 1 APM mentored" },
-  { value: "Founder", label: "direct reporting line, in the senior-most product role" },
+  { value: "12+", label: "member tech team led with the tech lead; managed an APM as a direct report" },
+  { value: "Founder", label: "direct reporting line, in the senior-most product role, with quarterly product reviews" },
+  { value: "~₹20K", label: "a month in team tooling I choose and manage: Claude, Slack and Jira" },
 ] as const
 
 const decisions = [
-  "Problem discovery, requirements and prioritisation",
-  "Workflow and information architecture",
-  "QA sign-off and release planning",
-  "What ships first, and what waits",
+  "The product roadmap: I own it and review it with the Founder",
+  "Priorities: I set them; they change only when the business needs it",
+  "Sprint planning and task ownership with the tech lead and team",
+  "Discovery, requirements, QA sign-off and release planning",
 ] as const
 
 const impact = [
@@ -28,7 +29,7 @@ export function Leadership() {
         <p className="font-mono text-xs tracking-[0.16em] text-muted uppercase">Leadership scope</p>
         <h2 className="mt-3 max-w-3xl text-3xl text-fg md:text-5xl">What I own, and what it changed.</h2>
 
-        <dl className="mt-10 grid gap-6 md:grid-cols-3">
+        <dl className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {scope.map((item) => (
             <div key={item.value} className="rounded-3xl border border-border bg-bg-elevated p-6">
               <dt className="font-heading text-4xl text-fg">{item.value}</dt>
