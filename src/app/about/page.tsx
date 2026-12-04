@@ -207,7 +207,7 @@ export default async function AboutPage() {
 
       <section id="availability" className="scroll-mt-28 pt-16 md:pt-24">
         <Container>
-          <h2 className="text-2xl text-fg">Location and availability</h2>
+          <h2 className="text-2xl text-fg">International Opportunities</h2>
           <dl className="mt-6 grid max-w-3xl gap-6 sm:grid-cols-2">
             {availability.map((item) => (
               <div key={item.label} className="rounded-2xl border border-border bg-bg-elevated p-5">

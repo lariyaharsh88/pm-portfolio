@@ -127,22 +127,22 @@ export function Hero({
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-700 opacity-70 motion-safe:animate-ping dark:bg-emerald-400" />
                 <span className="relative h-2 w-2 rounded-full bg-emerald-700 dark:bg-emerald-400" />
               </span>
-              Open to PM / AI PM roles · 2026
+              Open to international opportunities · IST
             </p>
           </div>
         </Reveal>
         <p className="mt-6 font-mono text-xs tracking-[0.16em] text-muted uppercase sm:text-sm">
-          Product Lead · Data Platforms, Growth &amp; Applied AI
+          Product Leader · Data Platforms, Growth &amp; Applied AI
         </p>
-        <h1 className="mt-3 max-w-4xl font-heading text-4xl font-semibold tracking-[-0.035em] text-balance text-fg sm:text-5xl md:text-[4.25rem] md:leading-[1.02]">
-          I build and scale data-intensive products, automate complex workflows, and turn AI into{" "}
+        <h1 className="mt-3 max-w-4xl font-heading text-4xl font-semibold tracking-[-0.035em] text-balance text-fg sm:text-4xl md:text-[3.25rem] md:leading-[1.08]">
+          I build and scale data-intensive products, automate complex business workflows, and turn AI capabilities into{" "}
           <span className="hero-accent font-serif font-normal tracking-[-0.01em]">measurable business outcomes.</span>
         </h1>
         <Reveal instant>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            5+ years in Product Management across EdTech and B2B SaaS. Led 0→1 platforms, scaled
-            products to 300K+ indexed pages, and built AI-powered products independently. Today I
-            hold the senior-most product role at KollegeApply, reporting to the Founder. On my own I&apos;ve shipped 7 live products, including AI tools
+            5+ years of experience across EdTech and B2B SaaS, leading 0→1 platforms, cross-functional
+            product execution, growth initiatives and independent AI-powered products. Currently
+            Product Manager at KollegeApply, the senior-most product role, reporting to the Founder. On my own I&apos;ve shipped 7 live products, including AI tools
             built to be grounded, evaluated and cheap to run.
           </p>
         </Reveal>

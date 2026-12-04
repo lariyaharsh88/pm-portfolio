@@ -31,11 +31,11 @@ export function pageMetadata({
 
 export const site = {
   name: "Harsh Lariya",
-  headline: "I build and scale data-intensive products, automate complex workflows, and turn AI into measurable business outcomes.",
-  title: "Harsh Lariya | Product Lead · Data Platforms, Growth & Applied AI",
-  role: "Product Lead · Data Platforms, Growth & Applied AI",
+  headline: "I build and scale data-intensive products, automate complex business workflows, and turn AI capabilities into measurable business outcomes.",
+  title: "Harsh Lariya | Product Leader, AI Product Manager & Technical Product Manager",
+  role: "Product Leader · Data Platforms, Growth & Applied AI",
   description:
-    "Harsh Lariya is a Product Manager with 5 years in EdTech & B2B SaaS. Led a lead platform that handled 78M+ records and 600+ clients, and shipped 7 live products.",
+    "Product Manager with 5+ years of experience building data platforms, scaling growth products and developing AI-powered solutions. Open to international opportunities.",
   email: "lariyaharsh88@gmail.com",
   linkedin: "https://www.linkedin.com/in/harshlariya/",
   github: "https://github.com/lariyaharsh88",

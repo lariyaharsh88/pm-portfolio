@@ -18,6 +18,8 @@ const ProductIndex = dynamic(() =>
 )
 const HowIWork = dynamic(() => import("@/components/home/how-i-work").then((mod) => mod.HowIWork))
 import { Leadership } from "@/components/home/leadership"
+import { AtAGlance } from "@/components/home/at-a-glance"
+import { International } from "@/components/home/international"
 const CtaBand = dynamic(() => import("@/components/home/cta-band").then((mod) => mod.CtaBand))
 
 export const metadata: Metadata = {
@@ -38,11 +40,13 @@ export default async function Home() {
       <Hero hasResume={resume} headshotBlur={headshotBlur} portraitBlur={portraitBlur} />
       <Metrics />
       <LogoMarquee />
+      <AtAGlance />
       <Leadership />
       <SelectedWork />
       <ProductIndex />
       <Testimonials />
       <HowIWork />
+      <International />
       <CtaBand />
     </main>
   )

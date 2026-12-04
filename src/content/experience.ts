@@ -137,7 +137,7 @@ export const skillGroups = [
     title: "Leadership & Delivery",
     items: [
       "Tech team management (12+)",
-      "APM mentoring",
+      "APM management",
       "Stakeholder management",
       "Project management",
       "Agile / Scrum",

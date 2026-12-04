@@ -25,6 +25,19 @@ SEO teams juggle chat prompts, keyword tools, optimisers and docs, and still str
 
 <ProductDeck slug="rankflowhq" />
 
+## Shipped vs. planned
+
+Everything below is described as it exists in the live product today. Plans are marked as plans.
+
+| Area | Shipped and live | Planned, not built yet |
+|---|---|---|
+| **LLM workflow** | Staged pipeline: keywords → clusters → SERP research → outline → cited draft → SEO package; bulk article agent; repurpose from URL | Learning from user edits |
+| **Grounding** | Draft written from retrieved research, with inline citations and a Sources section | Automatic check that each citation matches the research |
+| **Quality** | Rule-based quality gate (length, keyword stuffing, structure, links, AI clichés, duplicates); human review in the editor | Gate running automatically on save |
+| **Evaluation** | Manual review of drafts | 30-keyword test set; pass rate, citation validity, cost per good article |
+| **Cost and latency** | 7-model fallback chain; plan quotas, hourly limits, bring-your-own-key; ~3 minutes per article | Per-run model logging; timeouts on every external call |
+| **Monetization** | 5 free articles with an email account; Pro at $49/month | Activation and Pro conversion tracking |
+
 ## Context
 
 I spent 5 years building SEO and content platforms at Collegedunia and KollegeApply, including scaling a site to 300K+ indexed pages. I saw the same pattern everywhere: AI made *writing* cheap, but **publishing good pages consistently** was still slow, because research, structure, accuracy and on-page standards lived in people's heads and in scattered tools.
