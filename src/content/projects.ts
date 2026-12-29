@@ -68,7 +68,7 @@ export const projects = [
   {
     slug: "products",
     title: "Products I've built and shipped",
-    outcome: "AniLumi, Kundli Jyoti, HarshOnRoads, RankFlowHQ, RankFlowHQ Free Tools, the Education Hub and PayHours Calc. All seven are live; AniLumi leads with ~4.3K real users in 28 days and 93 email sign-ups.",
+    outcome: "AniLumi, Kundli Jyoti, HarshOnRoads, RankFlowHQ, RankFlowHQ Free Tools, the Education Hub and PayHours Calc. All seven are live; AniLumi leads with ~11.8K real users in December; HarshOnRoads earned 216K Google impressions in 3 months.",
     tags: ["Applied AI", "Independent", "Live"],
     metrics: [
       { value: "7", label: "live products" },

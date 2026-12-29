@@ -11,10 +11,10 @@ accent: "#db2777"
 cover: "/products/anilumi.webp"
 status: "published"
 metrics:
-  - { value: "11.8K", label: "sessions in November (GA4, 1–29 Nov 2026)" }
-  - { value: "66%", label: "of November visits came from ChatGPT citations" }
-  - { value: "908", label: "search clicks: 381 Google (28 days) + 527 Bing (3 months)" }
-  - { value: "~80%", label: "of visitors from India, Pakistan and Bangladesh (10 Nov)" }
+  - { value: "~11.8K", label: "real users in December (GA4, 1–28 Dec 2026)" }
+  - { value: "76%", label: "of December sessions came from ChatGPT and other AI assistants" }
+  - { value: "1.02K", label: "Google clicks in 3 months, with CTR up from 0.5% to 1.4%" }
+  - { value: "81%", label: "of December users from India, Bangladesh and Pakistan" }
 ---
 
 ## Summary
@@ -281,6 +281,29 @@ Cloudflare's support confirmed the charges stand: usage is billed as consumed. T
 
 <Callout type="tradeoff">
 **What it costs:** indexed pages refresh once a day (twice for the astrology site's daily pages) instead of every few hours, and clicking between static pages is a full page load. For a reference site, that's an easy trade for a predictable bill.
+</Callout>
+
+## December: what held up
+
+A month after the cuts and the cache rebuild, the numbers held instead of spiking and crashing again.
+
+<Figure src="/case-studies/consoles/anilumi-gsc-dec.webp" alt="Google Search Console for anilumi.in, last 3 months to 28 December: 1.02K clicks, 73.4K impressions, 1.4% CTR, average position 11; a spike to 90 clicks a day at the end of October, then a steady 10 to 25 clicks a day from mid-November" caption="Google Search Console, 3 months to 28 December: after the November drop, clicks came back as a steady 10–25 a day." />
+
+| | November | December (1–28) |
+|---|---|---|
+| Users (GA4) | 11,754 sessions | **11,875 users, 13,531 sessions** |
+| Share from AI assistants | ~66% ChatGPT | **76%** (10,247 sessions) |
+| Engagement rate | 61–69% | **69%** |
+| Google, 3 months | 381 clicks (28 days), CTR 0.5% | **1,020 clicks, CTR 1.4%** |
+| From India, Bangladesh, Pakistan | ~66% | **81%** |
+
+- **The bots are gone from the data.** China no longer appears among the top countries after the scraper block, and Singapore is down to 89 users. GA4 is now close to the real audience without manual filtering.
+- **Google came back slowly, not in a spike.** Clicks recovered to a steady 10–25 a day, and click-through tripled because the pages left in the index are the ones people actually want.
+- **Bing is recovering from its late-November drop.** It sent about 460 sessions in the last week of December, up from almost none.
+- **The audience got more focused.** India alone is 67% of users, and Bangladesh and Pakistan both engage at 74–79%.
+
+<Callout type="tradeoff">
+**What didn't hold:** ChatGPT sent about 1,500 sessions in the last week of December, down from 3,300 a week in late November. AI assistants are still the biggest channel by far, but one channel at three-quarters of traffic is a dependency. The next work is making Google and email carry more of the load.
 </Callout>
 
 ## Mistakes and what I learned
