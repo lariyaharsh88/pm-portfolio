@@ -24,7 +24,7 @@ export const products = [
     url: "https://anilumi.in/",
     urlLabel: "anilumi.in",
     tagline: "An anime discovery site: airing schedule in your time zone, seasonal charts, auto-built watch orders and a binge planner.",
-    impact: "~11.8K real users in December · 76% of sessions from ChatGPT and AI assistants · 1K+ Google clicks",
+    impact: "~11.8K real users in December · 76% of sessions from ChatGPT and AI assistants · 2.7K search clicks in 3 months",
     screenshot: "/products/anilumi.webp",
     caseStudy: "/work/anilumi",
     accent: "#db2777",
