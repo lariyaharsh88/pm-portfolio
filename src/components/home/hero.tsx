@@ -141,7 +141,7 @@ export function Hero({
         <Reveal instant>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             5+ years of experience across EdTech and B2B SaaS, leading 0→1 platforms, cross-functional
-            product execution, growth initiatives and independent AI-powered products. Currently
+            product execution, growth initiatives and independent AI-powered products. Most recently
             Product Manager at KollegeApply, the senior-most product role, reporting to the Founder. On my own I&apos;ve shipped 7 live products, including AI tools
             built to be grounded, evaluated and cheap to run.
           </p>

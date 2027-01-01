@@ -24,7 +24,7 @@ export default function ProductsPage() {
     <main className="pb-16">
       <Container>
         <p className="font-mono text-xs tracking-[0.16em] text-muted uppercase">
-          Independent products · built and shipped outside my full-time role
+          Independent products · built and shipped outside my full-time roles
         </p>
         <SplitText
           text="Products I've built and shipped."

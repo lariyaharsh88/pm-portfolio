@@ -28,10 +28,10 @@ export const roles = [
     logo: "/logos/kollegeapply.svg",
     url: "https://kollegeapply.com",
     title: "Product Manager",
-    dates: "Jan 2025–Present",
+    dates: "Jan 2025–Dec 2026",
     location: "Gurugram",
     scope:
-      "Own 6 product lines (SEO platform, lead management, B2B integrations, news portal, CMS) leading a 12+ member tech team and managing an APM as a direct report. Senior-most product role, reporting directly to the Founder: I own the roadmap and set priorities, reviewed with the Founder quarterly, and manage ~₹20K/month in team tooling.",
+      "Owned 6 product lines (SEO platform, lead management, B2B integrations, news portal, CMS), leading a 12+ member tech team and managing an APM as a direct report. Senior-most product role, reporting directly to the Founder: I owned the roadmap and set priorities, reviewed with the Founder quarterly, and managed ~₹20K/month in team tooling.",
     bullets: [
       "Built the website, CMS and technical SEO from scratch: indexed pages ~150K → 300K+; monthly sessions 94K → 339K peak (3.6×).",
       "78M+ lead-distribution records across 268K+ batches; delivery time cut from 1–2 hours to under 5 minutes; operations team reduced ~75% while clients grew from ~200 to 600+.",

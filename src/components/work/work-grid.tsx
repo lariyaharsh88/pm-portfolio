@@ -19,7 +19,7 @@ export function WorkGrid({ studies }: { studies: CaseStudyMeta[] }) {
           <>
             <WorkSection
               label="Professional work"
-              title="Products I lead at work"
+              title="Products I led at work"
               note="Shipped with engineering, operations and sales teams at KollegeApply."
               studies={studies.filter((study) => !study.company.startsWith("Independent"))}
               priorityFirst
@@ -27,7 +27,7 @@ export function WorkGrid({ studies }: { studies: CaseStudyMeta[] }) {
             <WorkSection
               label="Founder-led"
               title="Products I built and run myself"
-              note="Independent products outside my full-time role, where I own every decision from idea to revenue."
+              note="Independent products outside my full-time roles, where I own every decision from idea to revenue."
               studies={studies.filter((study) => study.company.startsWith("Independent"))}
             />
           </>

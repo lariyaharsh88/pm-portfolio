@@ -6,12 +6,12 @@ const scope = [
   { value: "6", label: "product lines owned: SEO platform, lead management, B2B integrations, news portal, CMS" },
   { value: "12+", label: "member tech team led with the tech lead; managed an APM as a direct report" },
   { value: "Founder", label: "direct reporting line, in the senior-most product role, with quarterly product reviews" },
-  { value: "~₹20K", label: "a month in team tooling I choose and manage: Claude, Slack and Jira" },
+  { value: "~₹20K", label: "a month in team tooling I chose and managed: Claude, Slack and Jira" },
 ] as const
 
 const decisions = [
-  "The product roadmap: I own it and review it with the Founder",
-  "Priorities: I set them; they change only when the business needs it",
+  "The product roadmap: I owned it and reviewed it with the Founder",
+  "Priorities: I set them; they changed only when the business needed it",
   "Sprint planning and task ownership with the tech lead and team",
   "Discovery, requirements, QA sign-off and release planning",
 ] as const
@@ -27,7 +27,7 @@ export function Leadership() {
     <section className="py-12 md:py-16">
       <Container>
         <p className="font-mono text-xs tracking-[0.16em] text-muted uppercase">Leadership scope</p>
-        <h2 className="mt-3 max-w-3xl text-3xl text-fg md:text-5xl">What I own, and what it changed.</h2>
+        <h2 className="mt-3 max-w-3xl text-3xl text-fg md:text-5xl">What I owned, and what it changed.</h2>
 
         <dl className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {scope.map((item) => (
@@ -40,13 +40,13 @@ export function Leadership() {
 
         <div className="mt-6 grid gap-6 md:grid-cols-[1fr_2fr]">
           <div className="rounded-3xl border border-border bg-bg-elevated p-6">
-            <h3 className="text-lg text-fg">Decisions I make</h3>
+            <h3 className="text-lg text-fg">Decisions I made</h3>
             <ul className="mt-4 grid gap-2 text-sm text-muted">
               {decisions.map((d) => (
                 <li key={d}>· {d}</li>
               ))}
             </ul>
-            <p className="mt-4 text-xs text-muted">Engineering owns architecture and implementation; I own what gets built and why.</p>
+            <p className="mt-4 text-xs text-muted">Engineering owned architecture and implementation; I owned what got built and why.</p>
           </div>
           <div className="rounded-3xl border border-border bg-bg-elevated p-6">
             <h3 className="text-lg text-fg">Business impact</h3>
